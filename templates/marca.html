@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ brand_name }} - NutriFy{% endblock %}
+
+{% block main %}
+<section class="catalog-intro">
+    <h1>{{ brand_name }}</h1>
+</section>
+
+{% if products %}
+<div class="products-grid">
+
+    {% for p in products %}
+    <article class="product-card">
+
+        <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">
+
+        <h3>{{ p.name }}</h3>
+
+        <p class="price">
+            R$ {{ "%.2f"|format(p.price) }}
+        </p>
+
+        <p class="desc">
+            {{ p.desc }}
+        </p>
+
+        <p class="anvisa">
+            Produto com registro ANVISA verificado
+        </p>
+
+        <ul class="evidence">
+            {% for e in p.evidence %}
+            <li> {{ e }}</li>
+            {% endfor %}
+        </ul>
+
+        <p>
+            <a class="btn add-to-cart-btn" href="{{ url_for('add_to_cart', product_id=p.id) }}"
+                data-product-name="{{ p.name }}">
+                Adicionar ao carrinho
+            </a>
+        </p>
+
+    </article>
+    {% endfor %}
+
+</div>
+{% else %}
+<p>Não há produtos desta marca.</p>
+{% endif %}
+
+{% endblock %}

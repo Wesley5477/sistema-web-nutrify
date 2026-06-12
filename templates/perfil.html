@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Minha Conta - NutriFy{% endblock %}
+
+{% block main %}
+<section class="catalog-intro">
+    <div class="conta-area">
+        <h2>Minha Conta</h2>
+
+        <p>Olá, {{ session['user_name'] }}</p>
+
+        <form action="{{ url_for('excluir_conta') }}" method="POST">
+            <button
+                type="submit"
+                class="btn btn-excluir"
+                onclick="return confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita.')">
+                Excluir Conta
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

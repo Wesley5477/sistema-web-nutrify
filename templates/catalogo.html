@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title or 'Catálogo' }} - NutriFy{% endblock %}
+{% block main %}
+<section class="catalog-intro">
+    <h2>{{ page_title or 'Catálogo de Produtos' }}</h2>
+    <p class="intro">{{ intro_text or 'Descubra nossas marcas confiáveis e seus produtos com registro ANVISA.' }}</p>
+</section>
+
+{% if category_links %}
+<div class="category-links">
+    {% for link in category_links %}
+    <article class="feature-card">
+        <h3>{{ link.title }}</h3>
+        <p>{{ link.description }}</p>
+        <a class="btn" href="{{ link.url }}">Ver agora</a>
+    </article>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if products %}
+<div class="products-grid">
+    {% for p in products %}
+    <article class="product-card">
+        <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">
+        <h3>{{ p.name }}</h3>
+        <p class="brand">Marca: <a href="{{ url_for('marca', brand_slug=p.brand_slug) }}">{{ p.brand }}</a></p>
+        <p class="price">R$ {{ "%.2f"|format(p.price) }}</p>
+        <p class="desc">{{ p.desc }}</p>
+        <p class="anvisa">
+            {{ p.anvisa_statement }}
+        </p>
+        <ul class="evidence">
+            {% for e in p.evidence %}
+            <li>{{ e }}</li>
+            {% endfor %}
+        </ul>
+        <p><a class="btn add-to-cart-btn" href="{{ url_for('add_to_cart', product_id=p.id) }}"
+                data-product-name="{{ p.name }}">Adicionar ao carrinho</a></p>
+        <div class="anvisa-eval">
+            <strong>Verificação ANVISA:</strong>
+            <p>{{ p.anvisa_statement }}</p>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-note">Nenhum produto encontrado.</p>
+{% endif %}
+{% endblock %}

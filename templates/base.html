@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NutriFy{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="{{ url_for('home') }}" class="logo">NutriFy</a>
+
+            <nav>
+                <a class="nav-link" href="{{ url_for('home') }}">Início</a>
+                <a class="nav-link" href="{{ url_for('sobre') }}">Sobre</a>
+                <a class="nav-link" href="{{ url_for('produtos') }}">Marcas</a>
+                <a class="nav-link" href="{{ url_for('avaliacoes') }}">Certificações</a>
+            </nav>
+
+            <div class="header-right">
+                <a class="cart-link" href="{{ url_for('cart_view') }}">🛒 Carrinho</a>
+                {% if session.get('user_id') %}
+
+                <span class="usuario-logado">
+                    Olá, {{ session.get('user_name') }}
+                </span>
+
+                <form action="{{ url_for('excluir_conta') }}" method="POST" style="display:inline;">
+                    <button type="submit" class="nav-link btn-minha-conta"
+                        onclick="return confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita.')">
+                        Excluir Conta
+                    </button>
+                </form>
+
+                <a class="nav-link sair-link" href="{{ url_for('logout') }}">Sair</a>
+
+                {% else %}
+
+                <a class="nav-link" href="{{ url_for('cadastro') }}">Cadastro</a>
+                <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+   <main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                        <button class="close-alert" onclick="this.parentElement.remove()">×</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block main %}{% endblock %}
+</main>
+
+    <footer class="site-footer">
+        <p>&copy; {{ current_year }} NutriFy — Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

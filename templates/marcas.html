@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Marcas Confiáveis - NutriFy{% endblock %}
+{% block main %}
+<section class="catalog-intro">
+    <h1>Marcas confiáveis</h1>
+    <p>Escolha uma marca para ver seus produtos.</p>
+</section>
+
+{% if brands %}
+<div class="products-grid">
+    {% for brand in brands %}
+    <article class="product-card">
+        <h3>{{ brand.brand }}</h3>
+        <p class="brand">Produtos: {{ brand.products_count }}</p>
+        <p class="anvisa">Status: {% if brand.trustworthy %}Confiável{% else %}Não verificado{% endif %}</p>
+        <a class="btn" href="{{ url_for('marca', brand_slug=brand.brand_slug) }}">Ver catálogo</a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p>Não há marcas confiáveis disponíveis no momento.</p>
+{% endif %}
+{% endblock %}

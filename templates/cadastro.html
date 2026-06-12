@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Cadastro - NutriFy{% endblock %}
+
+{% block main %}
+<section class="cadastro-page">
+
+    <h1>Criar Conta</h1>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Nome completo</label>
+        <input type="text" name="nome" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Senha</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit" class="btn">
+            Cadastrar
+        </button>
+    </form>
+
+    <p class="login-link">
+        Já tem conta?
+        <a href="{{ url_for('login') }}">Faça login aqui</a>
+    </p>
+
+</section>
+{% endblock %}

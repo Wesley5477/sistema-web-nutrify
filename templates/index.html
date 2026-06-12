@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}NutriFy - Suplementos de Qualidade{% endblock %}
+{% block main %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Melhores suplementos com informação e confiança</h1>
+            <p>Catálogo direto, marcas confiáveis e ação rápida para adicionar ao carrinho.</p>
+            <a href="{{ url_for('produtos') }}" class="btn">Ver marcas</a>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/Logos.png') }}" alt="NutriFy destaque">
+        </div>
+    </div>
+    <div class="features">
+        <article class="feature-card">
+            <h3>Produtos verificados</h3>
+            <p>Registro ANVISA e autenticidade em destaque.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Marcas confiáveis</h3>
+            <p>Seleção clara de marcas com histórico de qualidade.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Compra prática</h3>
+            <p>Adicione ao carrinho com um clique.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

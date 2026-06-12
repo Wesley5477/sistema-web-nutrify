@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Certificações - NutriFy{% endblock %}
+
+{% block main %}
+<section class="catalog-intro">
+    <h1>Certificações por Marca</h1>
+    <p>Todas as marcas abaixo possuem produtos com registro ANVISA verificado.</p>
+</section>
+
+{% for brand_name, products in brands %}
+<div class="brand-certification">
+    <h2>{{ brand_name }}</h2>
+    <p><strong>Status:</strong> Marca Verificada</p>
+    <p><strong>Produtos cadastrados:</strong> {{ products|length }}</p>
+    
+    <details>
+        <summary>Ver produtos desta marca</summary>
+        <ul>
+        {% for p in products %}
+            <li>{{ p.name }} - R$ {{ "%.2f"|format(p.price) }}</li>
+        {% endfor %}
+        </ul>
+    </details>
+</div>
+<hr>
+{% endfor %}
+
+{% endblock %}

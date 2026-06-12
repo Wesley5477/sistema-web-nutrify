@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho - NutriFy{% endblock %}
+
+{% block main %}
+<section class="cart-page">
+
+    <h1>Seu Carrinho</h1>
+
+    {% if items %}
+    <ul class="cart-items">
+
+        {% for item in items %}
+        <li class="cart-item">
+
+            <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
+
+            <div class="cart-item-info">
+
+                <strong>{{ item.name }}</strong>
+
+                <p class="cart-price">
+                    R$ {{ "%.2f"|format(item.price) }}
+                </p>
+
+                <form action="{{ url_for('remove_from_cart', item_index=loop.index0) }}" method="POST">
+                    <button type="submit" class="btn btn-remove">
+                        Remover
+                    </button>
+                </form>
+
+            </div>
+
+        </li>
+        {% endfor %}
+
+    </ul>
+
+    <p class="total">
+        Total: R$ {{ "%.2f"|format(total) }}
+    </p>
+
+  <form action="{{ url_for('finalizar_compra') }}"
+      method="POST"
+      onsubmit="return confirm('Deseja finalizar a compra?');">
+
+    <button type="submit" class="btn btn-payment">
+        Finalizar Compra
+    </button>
+
+</form>
+
+    {% else %}
+
+    <p class="empty-cart">
+        Seu carrinho está vazio.
+    </p>
+
+    {% endif %}
+
+</section>
+{% endblock %}
